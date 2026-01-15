@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retro Marine Academy | Digital Course Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=VT323&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --os-gray: #c0c0c0;
+            --os-blue: #000080;
+            --os-border-light: #ffffff;
+            --os-border-dark: #808080;
+        }
+        body {
+            background-color: #008080; /* Classic Teal OS Desktop */
+            font-family: 'Space Mono', monospace;
+        }
+        .retro-window {
+            background: var(--os-gray);
+            border: 3px solid;
+            border-top-color: var(--os-border-light);
+            border-left-color: var(--os-border-light);
+            border-right-color: var(--os-border-dark);
+            border-bottom-color: var(--os-border-dark);
+            box-shadow: 4px 4px 0px rgba(0,0,0,0.5);
+        }
+        .retro-inset {
+            border: 2px solid;
+            border-top-color: var(--os-border-dark);
+            border-left-color: var(--os-border-dark);
+            border-right-color: var(--os-border-light);
+            border-bottom-color: var(--os-border-light);
+            background: white;
+        }
+        .title-bar {
+            background: var(--os-blue);
+            color: white;
+            padding: 2px 4px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: 'VT323', monospace;
+            font-size: 1.25rem;
+        }
+        .retro-btn {
+            background: var(--os-gray);
+            border: 2px solid;
+            border-top-color: var(--os-border-light);
+            border-left-color: var(--os-border-light);
+            border-right-color: var(--os-border-dark);
+            border-bottom-color: var(--os-border-dark);
+            padding: 4px 12px;
+            cursor: pointer;
+        }
+        .retro-btn:active {
+            border-top-color: var(--os-border-dark);
+            border-left-color: var(--os-border-dark);
+            border-right-color: var(--os-border-light);
+            border-bottom-color: var(--os-border-light);
+            transform: translate(1px, 1px);
+        }
+    </style>
+</head>
+<body x-data="{ view: 'landing', enrolled: false }">
+
+    <nav class="fixed bottom-0 w-full h-12 bg-[#c0c0c0] border-t-2 border-white z-50 flex items-center px-2 shadow-inner">
+        <button @click="view = 'landing'" class="retro-btn font-bold flex items-center gap-2">
+            <span class="bg-blue-800 text-white px-1">M</span> Start
+        </button>
+        <div class="h-8 w-px bg-gray-500 mx-4"></div>
+        <div class="flex gap-2">
+            <button @click="view = 'dashboard'" class="retro-btn text-xs" :class="view === 'dashboard' ? 'bg-gray-300 shadow-inner' : ''">Dashboard</button>
+            <button @click="view = 'course'" x-show="enrolled" class="retro-btn text-xs">Course_Player.exe</button>
+        </div>
+        <div class="ml-auto retro-inset px-4 py-1 text-xs">
+            14:45 PM | 2026-01-15
+        </div>
+    </nav>
+
+    <template x-if="view === 'landing'">
+        <main class="p-4 md:p-10 pb-24">
+            <section class="retro-window max-w-6xl mx-auto mb-10 overflow-hidden">
+                <div class="title-bar">
+                    <span>EXPLORER.EXE - Marine Management v2.0</span>
+                    <div class="flex gap-1">
+                        <button class="bg-gray-300 text-black px-2 border border-black text-xs">_</button>
+                        <button class="bg-gray-300 text-black px-2 border border-black text-xs">X</button>
+                    </div>
+                </div>
+                <div class="p-6 grid md:grid-cols-2 gap-8 items-center bg-[#004d4d] text-white">
+                    <div>
+                        <h1 class="text-4xl font-bold mb-4 uppercase">Mengelola Laut, Menjaga Masa Depan Riau</h1>
+                        <p class="mb-6 opacity-80">Learn modern maritime management through our retro-digital curriculum. Specialized for the Riau Provincial Fisheries.</p>
+                        <div class="flex gap-4">
+                            <button @click="view = 'checkout'" class="retro-btn bg-yellow-400 text-black font-bold">ENROLL_NOW</button>
+                            <button class="retro-btn text-black">PREVIEW_VIDEO</button>
+                        </div>
+                    </div>
+                    <div class="retro-inset bg-black p-1">
+                        <div class="relative aspect-video flex items-center justify-center">
+                            <img src="https://images.unsplash.com/photo-1534430480872-3498386e7a56?auto=format&fit=crop&q=80&w=800" class="opacity-50">
+                            <button class="absolute bg-white/20 p-4 rounded-full border-2 border-white text-3xl">▶</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-4 mb-10">
+                <template x-for="i in 8">
+                    <div class="retro-window p-4 text-center">
+                        <div class="bg-green-700 w-8 h-8 mx-auto mb-2 flex items-center justify-center text-white">💾</div>
+                        <h3 class="text-[10px] font-bold uppercase">Module_0<span x-text="i"></span>.SYS</h3>
+                        <p class="text-[8px] opacity-60">Marine_Data_Control</p>
+                    </div>
+                </template>
+            </section>
+
+            <section class="retro-window max-w-4xl mx-auto mb-10">
+                <div class="title-bar bg-green-800"><span>INSTRUCTOR_PROFILE.TXT</span></div>
+                <div class="p-6 flex flex-col md:flex-row gap-6">
+                    <div class="retro-inset p-2 w-32 h-32 mx-auto md:mx-0">
+                        <img src="https://api.dicebear.com/7.x/pixel-art/svg?seed=instructor" class="w-full h-full grayscale">
+                    </div>
+                    <div>
+                        <h2 class="text-xl font-bold underline">Prof. Ir. Maritim</h2>
+                        <p class="text-sm mt-2">Dinas Kelautan dan Perikanan Provinsi Riau Specialist. Expert in digital maritime monitoring and sustainable fishing practices.</p>
+                        <div class="mt-4 p-2 bg-yellow-100 border border-yellow-600 text-[10px] italic">
+                            "This course changed the way we monitor Riau's coastal ecosystem!" - Capt. Fisherman_01
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </template>
+
+    <template x-if="view === 'dashboard'">
+        <main class="p-4 md:p-10 pb-24 max-w-6xl mx-auto">
+            <div class="retro-window p-6">
+                <h2 class="text-2xl font-bold border-b-2 border-gray-400 mb-6 uppercase">Student_Station / Dashboard</h2>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="space-y-4">
+                        <h3 class="text-sm font-bold bg-blue-800 text-white px-2">CURRENT_PROGRESS</h3>
+                        <div class="retro-inset p-4">
+                            <div class="flex justify-between text-xs mb-1 font-bold">
+                                <span>Maritime_Law_101</span>
+                                <span>65%</span>
+                            </div>
+                            <div class="w-full h-6 retro-inset bg-gray-200">
+                                <div class="h-full bg-blue-600" style="width: 65%"></div>
+                            </div>
+                            <button @click="view = 'course'" class="retro-btn text-xs mt-4 w-full">CONTINUE_WATCHING</button>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4">
+                        <h3 class="text-sm font-bold bg-green-800 text-white px-2">CERTIFICATES_EARNED</h3>
+                        <div class="grid grid-cols-3 gap-2">
+                            <div class="retro-inset p-2 text-center opacity-40">
+                                <span class="text-2xl">🏆</span>
+                                <p class="text-[8px] mt-1 font-bold">LOCKED</p>
+                            </div>
+                            <div class="retro-inset p-2 text-center bg-blue-50">
+                                <span class="text-2xl">📜</span>
+                                <p class="text-[8px] mt-1 font-bold">INTRO_MARITIME</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </template>
+
+    <template x-if="view === 'checkout'">
+        <main class="p-4 md:p-20 flex justify-center">
+            <div class="retro-window w-full max-w-md">
+                <div class="title-bar bg-red-800"><span>SECURE_PAYMENT_GATEWAY</span></div>
+                <div class="p-6">
+                    <h2 class="text-xl font-bold mb-4">Course: Digital Maritime Riau</h2>
+                    <div class="retro-inset p-4 mb-4 bg-gray-50">
+                        <div class="flex justify-between mb-2">
+                            <span>Price:</span>
+                            <span class="font-bold">Rp 1.500.000</span>
+                        </div>
+                        <div class="flex gap-2">
+                            <input type="text" placeholder="COUPON_CODE" class="retro-inset px-2 text-xs flex-grow">
+                            <button class="retro-btn text-xs">APPLY</button>
+                        </div>
+                    </div>
+                    <div class="text-[10px] mb-4 text-green-700 font-bold italic flex items-center gap-2">
+                        <span class="bg-green-700 text-white px-1">✓</span> Money-back guarantee active
+                    </div>
+                    <button @click="enrolled = true; view = 'dashboard'" class="retro-btn bg-green-600 text-white w-full py-4 font-bold text-lg">XENDIT_PAY_NOW</button>
+                    <p class="text-[8px] text-center mt-4 opacity-60 italic">Instant access provided after payment confirmation.</p>
+                </div>
+            </div>
+        </main>
+    </template>
+
+    <template x-if="view === 'course'">
+        <main class="h-screen pt-4 px-4 pb-16 flex flex-col md:flex-row gap-4">
+            <div class="retro-window w-full md:w-64 flex flex-col">
+                <div class="title-bar text-sm"><span>COURSE_MAP</span></div>
+                <div class="flex-grow overflow-y-auto p-2 space-y-2 text-xs">
+                    <div class="font-bold bg-gray-300 px-1 border border-gray-400">MODULE 01: INTRO</div>
+                    <button class="w-full text-left p-1 bg-blue-100 border border-blue-400">Lesson 1: Ecosystem 🗸</button>
+                    <button class="w-full text-left p-1 hover:bg-gray-200">Lesson 2: Coastal Tech</button>
+                    <div class="font-bold bg-gray-300 px-1 border border-gray-400 mt-4">MODULE 02: ADVANCED</div>
+                    <button class="w-full text-left p-1 opacity-50">Lesson 3: Quiz Locked</button>
+                </div>
+            </div>
+
+            <div class="flex-grow flex flex-col gap-4">
+                <div class="retro-window flex-grow flex flex-col">
+                    <div class="title-bar"><span>PLAYER.SYS - Ecosystem_Foundations.mp4</span></div>
+                    <div class="flex-grow bg-black relative group">
+                        <div class="absolute inset-0 flex items-center justify-center text-green-500 font-mono text-xs">
+                            [STREAMING_BUFFERING_100%...]
+                        </div>
+                        <video class="w-full h-full" controls></video>
+                    </div>
+                    <div class="p-4 flex justify-between items-center bg-gray-300">
+                        <button class="retro-btn bg-green-600 text-white font-bold">MARK_COMPLETE</button>
+                        <div class="flex gap-2">
+                            <button class="retro-btn text-xs">FILES.ZIP</button>
+                            <button class="retro-btn text-xs">QUIZ.EXE</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </template>
+
+</body>
+</html>

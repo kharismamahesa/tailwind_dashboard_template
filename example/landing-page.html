@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARCHITEKTUR - Modern Architecture Firm</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: '#D4AF37',
+                        darkgray: '#1a1a1a',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+        .hero-overlay {
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.4) 100%);
+        }
+
+        .project-card {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .project-card:hover .project-overlay {
+            opacity: 1;
+        }
+
+        .project-overlay {
+            transition: opacity 0.4s ease;
+            opacity: 0;
+        }
+
+        .lightbox {
+            display: none;
+            position: fixed;
+            z-index: 999;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .service-icon {
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover .service-icon {
+            transform: scale(1.1);
+            color: #D4AF37;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #1a1a1a;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #D4AF37;
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #B8941F;
+        }
+    </style>
+</head>
+
+<body class="bg-white text-darkgray">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-white/95 backdrop-blur-sm shadow-md">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="text-2xl font-bold tracking-wider">
+                    ARCHI<span class="text-gold">TEKTUR</span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="hover:text-gold transition-colors font-medium">Home</a>
+                    <a href="#portfolio" class="hover:text-gold transition-colors font-medium">Portfolio</a>
+                    <a href="#about" class="hover:text-gold transition-colors font-medium">About</a>
+                    <a href="#services" class="hover:text-gold transition-colors font-medium">Services</a>
+                    <a href="#contact" class="hover:text-gold transition-colors font-medium">Contact</a>
+                </div>
+                <button id="mobile-menu-btn" class="md:hidden">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+            <div class="container mx-auto px-6 py-4 space-y-3">
+                <a href="#home" class="block hover:text-gold transition-colors font-medium">Home</a>
+                <a href="#portfolio" class="block hover:text-gold transition-colors font-medium">Portfolio</a>
+                <a href="#about" class="block hover:text-gold transition-colors font-medium">About</a>
+                <a href="#services" class="block hover:text-gold transition-colors font-medium">Services</a>
+                <a href="#contact" class="block hover:text-gold transition-colors font-medium">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative h-screen">
+        <div class="absolute inset-0">
+            <img src="https://images.unsplash.com/photo-1511818966892-d7d671e672a2?w=1920&h=1080&fit=crop" alt="Hero" class="w-full h-full object-cover">
+            <div class="hero-overlay absolute inset-0"></div>
+        </div>
+        <div class="relative h-full flex items-center justify-center text-center text-white">
+            <div class="container mx-auto px-6">
+                <h1 class="text-5xl md:text-7xl font-bold mb-6 tracking-tight" data-aos="fade-up">
+                    Designing Spaces,<br>Creating <span class="text-gold">Experiences</span>
+                </h1>
+                <p class="text-xl md:text-2xl mb-8 font-light" data-aos="fade-up" data-aos-delay="200">
+                    Where innovation meets timeless elegance in architecture
+                </p>
+                <a href="#portfolio" class="inline-block bg-gold text-darkgray px-8 py-4 rounded-none font-semibold hover:bg-white transition-all duration-300 transform hover:scale-105" data-aos="fade-up" data-aos-delay="400">
+                    <i class="fas fa-arrow-down mr-2"></i>
+                    Explore Our Work
+                </a>
+            </div>
+        </div>
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <i class="fas fa-chevron-down text-white text-2xl"></i>
+        </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section class="py-20 bg-darkgray text-white">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div data-aos="fade-up" data-aos-delay="100">
+                    <div class="stat-number text-gold">25+</div>
+                    <p class="text-gray-300 mt-2 text-lg">Years Experience</p>
+                </div>
+                <div data-aos="fade-up" data-aos-delay="200">
+                    <div class="stat-number text-gold">500+</div>
+                    <p class="text-gray-300 mt-2 text-lg">Projects Completed</p>
+                </div>
+                <div data-aos="fade-up" data-aos-delay="300">
+                    <div class="stat-number text-gold">50+</div>
+                    <p class="text-gray-300 mt-2 text-lg">Awards Won</p>
+                </div>
+                <div data-aos="fade-up" data-aos-delay="400">
+                    <div class="stat-number text-gold">100%</div>
+                    <p class="text-gray-300 mt-2 text-lg">Client Satisfaction</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="py-20">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">Featured <span class="text-gold">Projects</span></h2>
+                <p class="text-gray-600 text-lg">Explore our portfolio of exceptional architectural designs</p>
+            </div>
+
+            <!-- Category Filter -->
+            <div class="flex flex-wrap justify-center gap-4 mb-12" data-aos="fade-up" data-aos-delay="200">
+                <button class="filter-btn active px-6 py-2 border-2 border-darkgray hover:bg-darkgray hover:text-white transition-all" data-category="all">All Projects</button>
+                <button class="filter-btn px-6 py-2 border-2 border-darkgray hover:bg-darkgray hover:text-white transition-all" data-category="residential">Residential</button>
+                <button class="filter-btn px-6 py-2 border-2 border-darkgray hover:bg-darkgray hover:text-white transition-all" data-category="commercial">Commercial</button>
+                <button class="filter-btn px-6 py-2 border-2 border-darkgray hover:text-white hover:bg-darkgray transition-all" data-category="public">Public</button>
+                <button class="filter-btn px-6 py-2 border-2 border-darkgray hover:bg-darkgray hover:text-white transition-all" data-category="interior">Interior</button>
+            </div>
+
+            <!-- Projects Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project 1 -->
+                <div class="project-card cursor-pointer" data-category="residential" data-aos="fade-up">
+                    <div class="relative overflow-hidden h-96">
+                        <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&h=800&fit=crop" alt="Project 1" class="w-full h-full object-cover">
+                        <div class="project-overlay absolute inset-0 bg-darkgray/90 flex flex-col items-center justify-center p-6">
+                            <h3 class="text-white text-2xl font-bold mb-2">Modern Villa</h3>
+                            <p class="text-gold mb-2">Los Angeles, USA</p>
+                            <p class="text-gray-300 mb-4">2023</p>
+                            <button class="view-project-btn border-2 border-gold text-gold px-6 py-2 hover:bg-gold hover:text-darkgray transition-all">
+                                View Project
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card cursor-pointer" data-category="commercial" data-aos="fade-up" data-aos-delay="100">
+                    <div class="relative overflow-hidden h-96">
+                        <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&h=800&fit=crop" alt="Project 2" class="w-full h-full object-cover">
+                        <div class="project-overlay absolute inset-0 bg-darkgray/90 flex flex-col items-center justify-center p-6">
+                            <h3 class="text-white text-2xl font-bold mb-2">Corporate Tower</h3>
+                            <p class="text-gold mb-2">New York, USA</p>
+                            <p class="text-gray-300 mb-4">2022</p>
+                            <button class="view-project-btn border-2 border-gold text-gold px-6 py-2 hover:bg-gold hover:text-darkgray transition-all">
+                                View Project
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="project-card cursor-pointer" data-category="public" data-aos="fade-up" data-aos-delay="200">
+                    <div class="relative overflow-hidden h-96">
+                        <img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=800&h=800&fit=crop" alt="Project 3" class="w-full h-full object-cover">
+                        <div class="project-overlay absolute inset-0 bg-darkgray/90 flex flex-col items-center justify-center p-6">
+                            <h3 class="text-white text-2xl font-bold mb-2">Cultural Center</h3>
+                            <p class="text-gold mb-2">Paris, France</p>
+                            <p class="text-gray-300 mb-4">2023</p>
+                            <button class="view-project-btn border-2 border-gold text-gold px-6 py-2 hover:bg-gold hover:text-darkgray transition-all">
+                                View Project
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="project-card cursor-pointer" data-category="interior" data-aos="fade-up">
+                    <div class="relative overflow-hidden h-96">
+                        <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=800&h=800&fit=crop" alt="Project 4" class="w-full h-full object-cover">
+                        <div class="project-overlay absolute inset-0 bg-darkgray/90 flex flex-col items-center justify-center p-6">
+                            <h3 class="text-white text-2xl font-bold mb-2">Luxury Penthouse</h3>
+                            <p class="text-gold mb-2">Dubai, UAE</p>
+                            <p class="text-gray-300 mb-4">2023</p>
+                            <button class="view-project-btn border-2 border-gold text-gold px-6 py-2 hover:bg-gold hover:text-darkgray transition-all">
+                                View Project
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 5 -->
+                <div class="project-card cursor-pointer" data-category="residential" data-aos="fade-up" data-aos-delay="100">
+                    <div class="relative overflow-hidden h-96">
+                        <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800&h=800&fit=crop" alt="Project 5" class="w-full h-full object-cover">
+                        <div class="project-overlay absolute inset-0 bg-darkgray/90 flex flex-col items-center justify-center p-6">
+                            <h3 class="text-white text-2xl font-bold mb-2">Contemporary House</h3>
+                            <p class="text-gold mb-2">Singapore</p>
+                            <p class="text-gray-300 mb-4">2022</p>
+                            <button class="view-project-btn border-2 border-gold text-gold px-6 py-2 hover:bg-gold hover:text-darkgray transition-all">
+                                View Project
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 6 -->
+                <div class="project-card cursor-pointer" data-category="commercial" data-aos="fade-up" data-aos-delay="200">
+                    <div class="relative overflow-hidden h-96">
+                        <img src="https://images.unsplash.com/photo-1582407947304-fd86f028f716?w=800&h=800&fit=crop" alt="Project 6" class="w-full h-full object-cover">
+                        <div class="project-overlay absolute inset-0 bg-darkgray/90 flex flex-col items-center justify-center p-6">
+                            <h3 class="text-white text-2xl font-bold mb-2">Shopping Mall</h3>
+                            <p class="text-gold mb-2">Tokyo, Japan</p>
+                            <p class="text-gray-300 mb-4">2021</p>
+                            <button class="view-project-btn border-2 border-gold text-gold px-6 py-2 hover:bg-gold hover:text-darkgray transition-all">
+                                View Project
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-12 items-center mb-20">
+                <div data-aos="fade-right">
+                    <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=800&h=600&fit=crop" alt="About" class="w-full h-96 object-cover shadow-2xl">
+                </div>
+                <div data-aos="fade-left">
+                    <h2 class="text-4xl md:text-5xl font-bold mb-6">Our <span class="text-gold">Story</span></h2>
+                    <p class="text-gray-600 text-lg mb-6 leading-relaxed">
+                        Founded in 1998, ARCHITEKTUR has been at the forefront of innovative architectural design. Our philosophy centers on creating spaces that not only serve their functional purpose but also inspire and elevate the human experience.
+                    </p>
+                    <p class="text-gray-600 text-lg mb-6 leading-relaxed">
+                        We believe that great architecture is born from the perfect balance of form, function, and environmental consciousness. Every project we undertake is a unique journey of discovery and creativity.
+                    </p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-20 h-1 bg-gold"></div>
+                        <p class="text-gold font-semibold">Excellence Through Innovation</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Team Section -->
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">Our <span class="text-gold">Team</span></h2>
+                <p class="text-gray-600 text-lg">Meet the creative minds behind our success</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="text-center" data-aos="fade-up" data-aos-delay="100">
+                    <div class="relative overflow-hidden mb-4 group">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&h=400&fit=crop" alt="Team 1" class="w-full h-80 object-cover grayscale group-hover:grayscale-0 transition-all duration-500">
+                        <div class="absolute inset-0 bg-gold/0 group-hover:bg-gold/20 transition-all duration-500"></div>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">John Anderson</h3>
+                    <p class="text-gold mb-2">Lead Architect</p>
+                    <p class="text-gray-600">Master of Architecture, Harvard</p>
+                </div>
+
+                <div class="text-center" data-aos="fade-up" data-aos-delay="200">
+                    <div class="relative overflow-hidden mb-4 group">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&h=400&fit=crop" alt="Team 2" class="w-full h-80 object-cover grayscale group-hover:grayscale-0 transition-all duration-500">
+                        <div class="absolute inset-0 bg-gold/0 group-hover:bg-gold/20 transition-all duration-500"></div>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">Sarah Mitchell</h3>
+                    <p class="text-gold mb-2">Design Director</p>
+                    <p class="text-gray-600">Master of Design, MIT</p>
+                </div>
+
+                <div class="text-center" data-aos="fade-up" data-aos-delay="300">
+                    <div class="relative overflow-hidden mb-4 group">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&h=400&fit=crop" alt="Team 3" class="w-full h-80 object-cover grayscale group-hover:grayscale-0 transition-all duration-500">
+                        <div class="absolute inset-0 bg-gold/0 group-hover:bg-gold/20 transition-all duration-500"></div>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">Michael Chen</h3>
+                    <p class="text-gold mb-2">Project Manager</p>
+                    <p class="text-gray-600">PMP Certified, Stanford</p>
+                </div>
+            </div>
+
+            <!-- Awards -->
+            <div class="mt-20 text-center" data-aos="fade-up">
+                <h3 class="text-3xl font-bold mb-8">Awards & <span class="text-gold">Recognition</span></h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                    <div>
+                        <i class="fas fa-trophy text-gold text-4xl mb-3"></i>
+                        <p class="font-semibold">AIA Gold Medal</p>
+                        <p class="text-gray-600 text-sm">2023</p>
+                    </div>
+                    <div>
+                        <i class="fas fa-award text-gold text-4xl mb-3"></i>
+                        <p class="font-semibold">World Architecture Award</p>
+                        <p class="text-gray-600 text-sm">2022</p>
+                    </div>
+                    <div>
+                        <i class="fas fa-medal text-gold text-4xl mb-3"></i>
+                        <p class="font-semibold">Best Design Studio</p>
+                        <p class="text-gray-600 text-sm">2021</p>
+                    </div>
+                    <div>
+                        <i class="fas fa-star text-gold text-4xl mb-3"></i>
+                        <p class="font-semibold">Innovation in Design</p>
+                        <p class="text-gray-600 text-sm">2020</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-20 bg-darkgray text-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">Client <span class="text-gold">Testimonials</span></h2>
+                <p class="text-gray-300 text-lg">What our clients say about us</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white/5 p-8 backdrop-blur-sm" data-aos="fade-up" data-aos-delay="100">
+                    <div class="flex gap-1 mb-4">
+                        <i class="fas fa-star text-gold"></i>
+                        <i class="fas fa-star text-gold"></i>
+                        <i class="fas fa-star text-gold"></i>
+                        <i class="fas fa-star text-gold"></i>
+                        <i class="fas fa-star text-gold"></i>
+                    </div>
+                    <p class="text-gray-300 mb-6 italic">"ARCHITEKTUR transformed our vision into reality. Their attention to detail and innovative approach exceeded all expectations."</p>
+                    <div class="flex items-center gap-4">
+                        <img src="https://i.pravatar.cc/100?img=1" alt="Client" class="w-12 h-12 rounded-full">
+                        <div>
+                            <p class="font-semibold">Robert Johnson</p>
+                            <p class="text-gold text-sm">CEO, Tech Corp</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white/5 p-8 backdrop-blur-sm" data-aos="fade-up" data-aos-delay="200">
+                    <div class="flex gap-1 mb-4">
+                        <i class="fas fa-star text-gold"></i>
+                        <i class="fas fa-star text-gold"></i>
+                        <i class="fas fa-star text-gold"></i>
+                        <i class="fas fa-star text-gold"></i>
+                        <i class="fas fa-star text-gold"></i>
+                    </div>
+                    <p class="text-gray-300 mb-6 italic">"Professional, creative, and efficient. They delivered our dream home on time and within budget. Highly recommended!"</p>
+                    <div class="flex items-center gap-4">
+                        <img src="https://i.pravatar.cc/100?img=5" alt="Client" class="w-12 h-12 rounded-full">
+                        <div>
+                            <p class="font-semibold">Emily Davis</p>
+                            <p class="text-gold text-sm">Homeowner</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white/5 p-8 backdrop-blur-sm" data-aos="fade-up" data-aos-delay="300">
+                    <div class="flex gap-1 mb-4">
+                        <i class="fas fa-star text-gold"></i>
+                        <i class="fas fa-star text-gold"></i>
+                        <i class="fas fa-star text-gold"></i>
+                        <i class="fas fa-star text-gold"></i>
+                        <i class="fas fa-star text-gold"></i>
+                    </div>
+                    <p class="text-gray-300 mb-6 italic">"Their design philosophy and execution are unmatched. They created a space that perfectly balances aesthetics and functionality."</p>
+                    <div class="flex items-center gap-4">
+                        <img src="https://i.pravatar.cc/100?img=8" alt="Client" class="w-12 h-12 rounded-full">
+                        <div>
+                            <p class="font-semibold">David Martinez</p>
+                            <p class="text-gold text-sm">Restaurant Owner</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">Our <span class="text-gold">Services</span></h2>
+                <p class="text-gray-600 text-lg">Comprehensive architectural solutions for every need</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="service-card bg-white border-2 border-gray-200 p-8 text-center hover:border-gold transition-all duration-300" data-aos="fade-up" data-aos-delay="100">
+                    <i class="service-icon fas fa-building text-6xl text-darkgray mb-6"></i>
+                    <h3 class="text-2xl font-bold mb-4">Architecture Design</h3>
+                    <p class="text-gray-600 mb-6">Creating innovative and sustainable architectural solutions for residential and commercial projects.</p>
+                    <a href="#contact" class="text-gold font-semibold hover:underline">Learn More →</a>
+                </div>
+
+                <div class="service-card bg-white border-2 border-gray-200 p-8 text-center hover:border-gold transition-all duration-300" data-aos="fade-up" data-aos-delay="200">
+                    <i class="service-icon fas fa-couch text-6xl text-darkgray mb-6"></i>
+                    <h3 class="text-2xl font-bold mb-4">Interior Design</h3>
+                    <p class="text-gray-600 mb-6">Transforming interiors with elegant and functional design concepts tailored to your lifestyle.</p>
+                    <a href="#contact" class="text-gold font-semibold hover:underline">Learn More →</a>
+                </div>
+
+                <div class="service-card bg-white border-2 border-gray-200 p-8 text-center hover:border-gold transition-all duration-300" data-aos="fade-up" data-aos-delay="300">
+                    <i class="service-icon fas fa-city text-6xl text-darkgray mb-6"></i>
+                    <h3 class="text-2xl font-bold mb-4">Urban Planning</h3>
+                    <p class="text-gray-600 mb-6">Developing comprehensive urban plans that shape sustainable and livable communities.</p>
+                    <a href="#contact" class="text-gold font-semibold hover:underline">Learn More →</a>
+                </div>
+
+                <div class="service-card bg-white border-2 border-gray-200 p-8 text-center hover:border-gold transition-all duration-300" data-aos="fade-up" data-aos-delay="400">
+                    <i class="service-icon fas fa-tools text-6xl text-darkgray mb-6"></i>
+                    <h3 class="text-2xl font-bold mb-4">Renovation</h3>
+                    <p class="text-gray-600 mb-6">Breathing new life into existing structures with creative renovation and restoration services.</p>
+                    <a href="#contact" class="text-gold font-semibold hover:underline">Learn More →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">Get In <span class="text-gold">Touch</span></h2>
+                <p class="text-gray-600 text-lg">Let's discuss your next project</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12">
+                <div data-aos="fade-right">
+                    <h3 class="text-2xl font-bold mb-6">Contact Information</h3>
+                    <div class="space-y-6 mb-8">
+                        <div class="flex items-start gap-4">
+                            <i class="fas fa-map-marker-alt text-gold text-2xl mt-1"></i>
+                            <div>
+                                <p class="font-semibold mb-1">Office Address</p>
+                                <p class="text-gray-600">123 Architecture Street<br>New York, NY 10001, USA</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <i class="fas fa-phone text-gold text-2xl mt-1"></i>
+                            <div>
+                                <p class="font-semibold mb-1">Phone</p>
+                                <p class="text-gray-600">+1 (555) 123-4567</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <i class="fas fa-envelope text-gold text-2xl mt-1"></i>
+                            <div>
+                                <p class="font-semibold mb-1">Email</p>
+                                <p class="text-gray-600">info@architektur.com</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h3 class="text-2xl font-bold mb-4">Follow Us</h3>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-12 h-12 bg-darkgray text-white flex items-center justify-center hover:bg-gold transition-colors">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 bg-darkgray text-white flex items-center justify-center hover:bg-gold transition-colors">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 bg-darkgray text-white flex items-center justify-center hover:bg-gold transition-colors">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 bg-darkgray text-white flex items-center justify-center hover:bg-gold transition-colors">
+                            <i class="fab fa-pinterest-p"></i>
+                        </a>
+                    </div>
+
+                    <!-- Map -->
+                    <div class="mt-8 h-64 bg-gray-300 rounded-lg overflow-hidden">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.9663095343008!2d-74.00425878428698!3d40.74076794379132!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c259bf5c1654f3%3A0xc80f9cfce5383d5d!2sGoogle!5e0!3m2!1sen!2sus!4v1234567890" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+
+                <div data-aos="fade-left">
+                    <form id="contactForm" class="space-y-6">
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">Full Name *</label>
+                            <input type="text" required class="w-full px-4 py-3 border-2 border-gray-200 focus:border-gold outline-none transition-colors" placeholder="John Doe">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">Email Address *</label>
+                            <input type="email" required class="w-full px-4 py-3 border-2 border-gray-200 focus:border-gold outline-none transition-colors" placeholder="john@example.com">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">Phone Number</label>
+                            <input type="tel" class="w-full px-4 py-3 border-2 border-gray-200 focus:border-gold outline-none transition-colors" placeholder="+1 (555) 000-0000">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">Project Type</label>
+                            <select class="w-full px-4 py-3 border-2 border-gray-200 focus:border-gold outline-none transition-colors">
+                                <option>Select a service</option>
+                                <option>Architecture Design</option>
+                                <option>Interior Design</option>
+                                <option>Urban Planning</option>
+                                <option>Renovation & Restoration</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">Message *</label>
+                            <textarea required rows="5" class="w-full px-4 py-3 border-2 border-gray-200 focus:border-gold outline-none transition-colors resize-none" placeholder="Tell us about your project..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-darkgray text-white py-4 font-semibold hover:bg-gold transition-colors">
+                            <i class="fas fa-paper-plane mr-2"></i>
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-darkgray text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <h3 class="text-2xl font-bold mb-4">ARCHI<span class="text-gold">TEKTUR</span></h3>
+                    <p class="text-gray-400">Creating spaces that inspire and elevate the human experience through innovative design.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4 text-gold">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="text-gray-400 hover:text-gold transition-colors">Home</a></li>
+                        <li><a href="#portfolio" class="text-gray-400 hover:text-gold transition-colors">Portfolio</a></li>
+                        <li><a href="#about" class="text-gray-400 hover:text-gold transition-colors">About Us</a></li>
+                        <li><a href="#services" class="text-gray-400 hover:text-gold transition-colors">Services</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4 text-gold">Services</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-gold transition-colors">Architecture Design</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-gold transition-colors">Interior Design</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-gold transition-colors">Urban Planning</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-gold transition-colors">Renovation</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4 text-gold">Newsletter</h4>
+                    <p class="text-gray-400 mb-4">Subscribe to get latest updates</p>
+                    <form class="flex">
+                        <input type="email" placeholder="Your email" class="flex-1 px-4 py-2 bg-white/10 border border-gray-600 outline-none focus:border-gold transition-colors">
+                        <button type="submit" class="bg-gold text-darkgray px-4 py-2 hover:bg-white transition-colors">
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 pt-8 text-center text-gray-400">
+                <p>&copy; 2026 ARCHITEKTUR. All rights reserved. | Designed with <i class="fas fa-heart text-gold"></i> by Your Team</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button id="scrollTopBtn" class="fixed bottom-8 right-8 bg-gold text-darkgray w-12 h-12 rounded-full shadow-lg hover:bg-white transition-all transform scale-0 opacity-0">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Lightbox -->
+    <div id="lightbox" class="lightbox items-center justify-center">
+        <button id="closeLightbox" class="absolute top-8 right-8 text-white text-4xl z-10 hover:text-gold transition-colors">
+            <i class="fas fa-times"></i>
+        </button>
+        <div class="relative max-w-5xl w-full mx-4">
+            <img id="lightboxImg" src="" alt="Project" class="w-full h-auto">
+            <div class="text-white text-center mt-6">
+                <h3 id="lightboxTitle" class="text-3xl font-bold mb-2"></h3>
+                <p id="lightboxLocation" class="text-gold text-xl"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- AOS Animation Library -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Filter Portfolio
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const projectCards = document.querySelectorAll('.project-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active class from all buttons
+                filterBtns.forEach(b => b.classList.remove('active', 'bg-darkgray', 'text-white'));
+                // Add active class to clicked button
+                btn.classList.add('active', 'bg-darkgray', 'text-white');
+
+                const category = btn.getAttribute('data-category');
+
+                projectCards.forEach(card => {
+                    if (category === 'all' || card.getAttribute('data-category') === category) {
+                        card.style.display = 'block';
+                        setTimeout(() => {
+                            card.style.opacity = '1';
+                            card.style.transform = 'scale(1)';
+                        }, 10);
+                    } else {
+                        card.style.opacity = '0';
+                        card.style.transform = 'scale(0.8)';
+                        setTimeout(() => {
+                            card.style.display = 'none';
+                        }, 300);
+                    }
+                });
+            });
+        });
+
+        // Lightbox functionality
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightboxImg');
+        const lightboxTitle = document.getElementById('lightboxTitle');
+        const lightboxLocation = document.getElementById('lightboxLocation');
+        const closeLightbox = document.getElementById('closeLightbox');
+
+        document.querySelectorAll('.view-project-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const card = e.target.closest('.project-card');
+                const img = card.querySelector('img');
+                const title = card.querySelector('h3');
+                const location = card.querySelector('.text-gold');
+
+                lightboxImg.src = img.src;
+                lightboxTitle.textContent = title.textContent;
+                lightboxLocation.textContent = location.textContent;
+                lightbox.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+        });
+
+        closeLightbox.addEventListener('click', () => {
+            lightbox.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        });
+
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) {
+                lightbox.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // Scroll to Top
+        const scrollTopBtn = document.getElementById('scrollTopBtn');
+
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                scrollTopBtn.style.transform = 'scale(1)';
+                scrollTopBtn.style.opacity = '1';
+            } else {
+                scrollTopBtn.style.transform = 'scale(0)';
+                scrollTopBtn.style.opacity = '0';
+            }
+        });
+
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Contact Form
+        document.getElementById('contactForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Thank you for your message! We will get back to you soon.');
+            e.target.reset();
+        });
+
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    // Close mobile menu if open
+                    mobileMenu.classList.add('hidden');
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

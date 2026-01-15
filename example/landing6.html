@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="id" x-data="{ cartOpen: false, searchOpen: false }">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MODERNA. | Minimal Aesthetics</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .text-outline { -webkit-text-stroke: 1px black; color: transparent; }
+        [x-cloak] { display: none !important; }
+    </style>
+</head>
+<body class="bg-white text-black antialiased">
+
+    <nav class="fixed w-full z-50 mix-blend-difference py-6 px-10 flex justify-between items-center text-white">
+        <a href="#" class="text-2xl font-black tracking-tighter">MODERNA.</a>
+        <div class="hidden md:flex gap-10 text-[10px] uppercase font-bold tracking-widest">
+            <a href="#" class="hover:line-through">Shop</a>
+            <a href="#" class="hover:line-through">Women</a>
+            <a href="#" class="hover:line-through">Men</a>
+            <a href="#" class="hover:line-through text-blue-500">New arrivals</a>
+        </div>
+        <div class="flex gap-6 items-center">
+            <button @click="searchOpen = true"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke-width="2"/></svg></button>
+            <button @click="cartOpen = true" class="relative">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" stroke-width="2"/></svg>
+                <span class="absolute -top-2 -right-2 bg-blue-600 text-[8px] w-4 h-4 rounded-full flex items-center justify-center">2</span>
+            </button>
+        </div>
+    </nav>
+
+    <header class="relative h-screen bg-black overflow-hidden flex items-center justify-center">
+        <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=2070" class="absolute inset-0 w-full h-full object-cover opacity-60 grayscale" alt="Hero">
+        <div class="relative z-10 text-center text-white px-4">
+            <p class="text-[10px] tracking-[0.5em] uppercase mb-4">Spring / Summer 2026</p>
+            <h1 class="text-7xl md:text-[12rem] font-black leading-none tracking-tighter uppercase italic">
+                Minimal <br> <span class="text-blue-600">Aesthetics</span>
+            </h1>
+            <div class="mt-12 flex gap-4 justify-center">
+                <a href="#shop" class="bg-white text-black px-10 py-4 text-xs font-bold uppercase tracking-widest hover:bg-blue-600 hover:text-white transition-all">Shop Collection</a>
+                <a href="#" class="border border-white text-white px-10 py-4 text-xs font-bold uppercase tracking-widest hover:bg-white hover:text-black transition-all">View Lookbook</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="py-32 px-10">
+        <div class="flex justify-between items-end mb-16">
+            <div>
+                <p class="text-blue-600 text-[10px] font-bold uppercase tracking-widest mb-2">Collections</p>
+                <h2 class="text-5xl font-black uppercase tracking-tighter">Browse Categories</h2>
+            </div>
+            <a href="#" class="text-xs font-bold uppercase border-b-2 border-black pb-1 hover:text-blue-600 hover:border-blue-600 transition">View All Categories +</a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 h-[80vh]">
+            <div class="relative group overflow-hidden md:row-span-2">
+                <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?q=80&w=2070" class="w-full h-full object-cover grayscale transition-all duration-700 group-hover:scale-105 group-hover:grayscale-0">
+                <div class="absolute inset-0 bg-black/20 p-10 flex flex-col justify-end">
+                    <h3 class="text-white text-4xl font-black uppercase italic">Women</h3>
+                </div>
+            </div>
+            <div class="relative group overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1488161628813-244a2dc07d91?q=80&w=1964" class="w-full h-full object-cover grayscale transition-all duration-700 group-hover:scale-105 group-hover:grayscale-0">
+                <div class="absolute inset-0 bg-black/20 p-10 flex flex-col justify-end">
+                    <h3 class="text-white text-4xl font-black uppercase italic">Men</h3>
+                </div>
+            </div>
+            <div class="relative group overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=1999" class="w-full h-full object-cover grayscale transition-all duration-700 group-hover:scale-105 group-hover:grayscale-0">
+                <div class="absolute inset-0 bg-black/20 p-10 flex flex-col justify-end">
+                    <h3 class="text-white text-4xl font-black uppercase italic">Accessories</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="shop" class="py-24 bg-gray-50 px-10">
+        <div class="text-center mb-20">
+            <h2 class="text-6xl font-black uppercase tracking-tighter italic">Seasonal Must-Haves</h2>
+            <p class="mt-4 text-gray-500 max-w-lg mx-auto font-light">Eksplorasi pilihan terbaik musim ini. Desain minimalis yang dibuat untuk bertahan melampaui tren.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-x-8 gap-y-16">
+            <template x-for="i in [1, 2, 3, 4]">
+                <div class="group relative">
+                    <div class="aspect-[3/4] bg-white overflow-hidden relative">
+                        <img :src="'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=1020&index=' + i" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500">
+                        <div class="absolute inset-x-0 bottom-0 p-4 translate-y-full group-hover:translate-y-0 transition-all duration-300">
+                            <button class="w-full bg-black text-white py-4 text-[10px] font-bold uppercase tracking-widest hover:bg-blue-600">Quick Add to Cart +</button>
+                        </div>
+                        <button class="absolute top-4 right-4 text-white hover:text-red-500 transition">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                        </button>
+                    </div>
+                    <div class="mt-6 flex justify-between">
+                        <div>
+                            <h4 class="font-bold uppercase text-xs tracking-widest">Moderna Essential Tee</h4>
+                            <p class="text-[10px] text-gray-400 mt-1 uppercase">White / Cotton</p>
+                        </div>
+                        <p class="font-bold">IDR 399.000</p>
+                    </div>
+                </div>
+            </template>
+        </div>
+    </section>
+
+    <section class="bg-black py-32 px-10 relative overflow-hidden">
+        <div class="absolute right-0 bottom-0 text-[20rem] font-black text-white/5 select-none translate-y-1/2">MODERNA</div>
+        <div class="relative z-10 max-w-4xl mx-auto text-center">
+            <h2 class="text-white text-5xl md:text-7xl font-black uppercase tracking-tighter leading-none mb-8">
+                Get <span class="italic text-blue-600">15% Off</span> Your <br> First Order
+            </h2>
+            <form class="flex flex-col md:flex-row gap-4 mt-12 max-w-2xl mx-auto">
+                <input type="email" placeholder="YOUR EMAIL ADDRESS" class="flex-grow bg-transparent border-b-2 border-white/20 text-white p-4 focus:border-blue-600 outline-none uppercase font-bold text-xs tracking-widest">
+                <button class="bg-white text-black px-12 py-4 font-black uppercase text-xs hover:bg-blue-600 hover:text-white transition-all">Join Now</button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="py-24 px-10 border-t border-gray-100 grid grid-cols-1 md:grid-cols-4 gap-12">
+        <div>
+            <h3 class="text-2xl font-black mb-6">MODERNA.</h3>
+            <p class="text-[10px] text-gray-400 leading-relaxed uppercase tracking-widest">Curating contemporary fashion through a minimal and ethical lens.</p>
+        </div>
+        <div>
+            <h4 class="text-[10px] font-black uppercase tracking-widest mb-6">Shop</h4>
+            <ul class="text-[10px] uppercase space-y-4 font-bold text-gray-500">
+                <li><a href="#" class="hover:text-black">Women</a></li>
+                <li><a href="#" class="hover:text-black">Men</a></li>
+                <li><a href="#" class="hover:text-black">Accessories</a></li>
+                <li class="text-red-500"><a href="#">Outlet</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4 class="text-[10px] font-black uppercase tracking-widest mb-6">Support</h4>
+            <ul class="text-[10px] uppercase space-y-4 font-bold text-gray-500">
+                <li><a href="#" class="hover:text-black">Shipping & Returns</a></li>
+                <li><a href="#" class="hover:text-black">Order Tracking</a></li>
+                <li><a href="#" class="hover:text-black">Size Guide</a></li>
+                <li><a href="#" class="hover:text-black">Contact Us</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4 class="text-[10px] font-black uppercase tracking-widest mb-6">Legal</h4>
+            <ul class="text-[10px] uppercase space-y-4 font-bold text-gray-500">
+                <li><a href="#" class="hover:text-black">Privacy Policy</a></li>
+                <li><a href="#" class="hover:text-black">Terms of Use</a></li>
+                <li><a href="#" class="hover:text-black">Cookie Policy</a></li>
+            </ul>
+        </div>
+    </footer>
+
+    <div x-show="cartOpen" x-cloak class="fixed inset-0 z-[100] overflow-hidden">
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" @click="cartOpen = false"></div>
+        <div class="absolute inset-y-0 right-0 max-w-full flex">
+            <div class="w-screen max-w-md bg-white p-10 flex flex-col shadow-2xl">
+                <div class="flex justify-between items-center mb-10">
+                    <h2 class="text-2xl font-black uppercase italic">Your Cart (2)</h2>
+                    <button @click="cartOpen = false" class="text-black hover:rotate-90 transition-transform duration-300">&times;</button>
+                </div>
+                <div class="flex-grow space-y-8 overflow-y-auto">
+                    <div class="flex gap-6">
+                        <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=1020" class="w-24 h-32 object-cover grayscale">
+                        <div class="flex flex-col justify-between py-2">
+                            <div>
+                                <h4 class="font-bold uppercase text-[10px]">Essential Tee</h4>
+                                <p class="text-[10px] text-gray-400 mt-1 uppercase">M / White</p>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <span class="text-[10px] font-bold">1 x IDR 399.000</span>
+                                <button class="text-[10px] underline">Remove</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="border-t border-black pt-10 mt-10">
+                    <div class="flex justify-between font-black uppercase text-xs tracking-widest mb-6">
+                        <span>Total</span>
+                        <span>IDR 798.000</span>
+                    </div>
+                    <button class="w-full bg-black text-white py-6 font-black uppercase text-xs tracking-[0.2em] hover:bg-blue-600 transition-all">Proceed to Checkout</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

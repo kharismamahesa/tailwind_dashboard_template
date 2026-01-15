@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dinas Kelautan dan Perikanan Provinsi Riau</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#1e3a8a',
+                        seablue: '#0284c7',
+                        lightblue: '#38bdf8',
+                        gold: '#fbbf24',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .hero-overlay {
+            background: linear-gradient(135deg, rgba(30, 58, 138, 0.8) 0%, rgba(2, 132, 199, 0.6) 100%);
+        }
+
+        /* Dropdown Menu Styles */
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            min-width: 220px;
+            background: white;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-menu a {
+            display: block;
+            padding: 12px 20px;
+            color: #1e3a8a;
+            transition: all 0.2s ease;
+            border-bottom: 1px solid #f3f4f6;
+        }
+
+        .dropdown-menu a:last-child {
+            border-bottom: none;
+        }
+
+        .dropdown-menu a:hover {
+            background: #eff6ff;
+            color: #0284c7;
+            padding-left: 25px;
+        }
+
+        .dropdown-menu a i {
+            width: 20px;
+            margin-right: 8px;
+        }
+
+        /* Mobile Dropdown */
+        .mobile-dropdown-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            background: #f9fafb;
+        }
+
+        .mobile-dropdown-menu.active {
+            max-height: 500px;
+        }
+
+        .mobile-dropdown-menu a {
+            display: block;
+            padding: 10px 20px 10px 40px;
+            color: #1e3a8a;
+            font-size: 0.9rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .mobile-dropdown-menu a:hover {
+            background: #e5e7eb;
+        }
+
+        /* Sticky Navigation */
+        .sticky-nav {
+            transition: all 0.3s ease;
+        }
+
+        .sticky-nav.scrolled {
+            background: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .news-card {
+            transition: all 0.3s ease;
+        }
+
+        .news-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .service-card {
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover {
+            background: linear-gradient(135deg, #0284c7 0%, #1e3a8a 100%);
+            color: white;
+        }
+
+        .service-card:hover .service-icon {
+            color: #fbbf24;
+            transform: scale(1.1);
+        }
+
+        .service-icon {
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- Navigation -->
+    <nav class="sticky-nav fixed w-full z-50 bg-white shadow-md">
+        <div class="container mx-auto px-6">
+            <div class="flex items-center justify-between py-4">
+                <!-- Logo & Title -->
+                <div class="flex items-center space-x-4">
+                    <div class="bg-navy text-white p-3 rounded-lg">
+                        <i class="fas fa-fish text-2xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="font-bold text-lg text-navy leading-tight">Dinas Kelautan dan Perikanan</h1>
+                        <p class="text-sm text-seablue">Provinsi Riau</p>
+                    </div>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden lg:flex items-center space-x-1">
+                    <a href="#home" class="px-4 py-2 text-navy hover:text-seablue hover:bg-blue-50 rounded-lg transition-all font-medium">
+                        <i class="fas fa-home mr-1"></i> Beranda
+                    </a>
+
+                    <!-- Dropdown: Profil -->
+                    <div class="dropdown">
+                        <button class="px-4 py-2 text-navy hover:text-seablue hover:bg-blue-50 rounded-lg transition-all font-medium flex items-center">
+                            <i class="fas fa-building mr-1"></i> Profil
+                            <i class="fas fa-chevron-down ml-1 text-xs"></i>
+                        </button>
+                        <div class="dropdown-menu">
+                            <a href="#visi-misi"><i class="fas fa-bullseye"></i>Visi & Misi</a>
+                            <a href="#tugas-fungsi"><i class="fas fa-tasks"></i>Tugas & Fungsi</a>
+                            <a href="#struktur"><i class="fas fa-sitemap"></i>Struktur Organisasi</a>
+                            <a href="#pimpinan"><i class="fas fa-user-tie"></i>Pimpinan</a>
+                        </div>
+                    </div>
+
+                    <!-- Dropdown: Program -->
+                    <div class="dropdown">
+                        <button class="px-4 py-2 text-navy hover:text-seablue hover:bg-blue-50 rounded-lg transition-all font-medium flex items-center">
+                            <i class="fas fa-clipboard-list mr-1"></i> Program
+                            <i class="fas fa-chevron-down ml-1 text-xs"></i>
+                        </button>
+                        <div class="dropdown-menu">
+                            <a href="#perikanan-tangkap"><i class="fas fa-ship"></i>Perikanan Tangkap</a>
+                            <a href="#perikanan-budidaya"><i class="fas fa-seedling"></i>Perikanan Budidaya</a>
+                            <a href="#konservasi"><i class="fas fa-leaf"></i>Konservasi Kelautan</a>
+                            <a href="#pengawasan"><i class="fas fa-binoculars"></i>Pengawasan SDM</a>
+                            <a href="#pemberdayaan"><i class="fas fa-users"></i>Pemberdayaan Nelayan</a>
+                        </div>
+                    </div>
+
+                    <!-- Dropdown: Informasi -->
+                    <div class="dropdown">
+                        <button class="px-4 py-2 text-navy hover:text-seablue hover:bg-blue-50 rounded-lg transition-all font-medium flex items-center">
+                            <i class="fas fa-newspaper mr-1"></i> Informasi
+                            <i class="fas fa-chevron-down ml-1 text-xs"></i>
+                        </button>
+                        <div class="dropdown-menu">
+                            <a href="#berita"><i class="fas fa-file-alt"></i>Berita</a>
+                            <a href="#pengumuman"><i class="fas fa-bullhorn"></i>Pengumuman</a>
+                            <a href="#agenda"><i class="fas fa-calendar-alt"></i>Agenda Kegiatan</a>
+                            <a href="#galeri"><i class="fas fa-images"></i>Galeri Foto</a>
+                        </div>
+                    </div>
+
+                    <!-- Dropdown: Layanan -->
+                    <div class="dropdown">
+                        <button class="px-4 py-2 text-navy hover:text-seablue hover:bg-blue-50 rounded-lg transition-all font-medium flex items-center">
+                            <i class="fas fa-concierge-bell mr-1"></i> Layanan
+                            <i class="fas fa-chevron-down ml-1 text-xs"></i>
+                        </button>
+                        <div class="dropdown-menu">
+                            <a href="#perizinan"><i class="fas fa-file-contract"></i>Perizinan</a>
+                            <a href="#pengaduan"><i class="fas fa-comments"></i>Pengaduan</a>
+                            <a href="#data-statistik"><i class="fas fa-chart-bar"></i>Data & Statistik</a>
+                            <a href="#download"><i class="fas fa-download"></i>Download Dokumen</a>
+                        </div>
+                    </div>
+
+                    <a href="#kontak" class="px-4 py-2 text-navy hover:text-seablue hover:bg-blue-50 rounded-lg transition-all font-medium">
+                        <i class="fas fa-phone mr-1"></i> Kontak
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="lg:hidden text-navy text-2xl">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-gray-200">
+            <div class="container mx-auto px-6 py-4">
+                <a href="#home" class="block py-3 px-4 text-navy hover:bg-blue-50 rounded-lg transition-all font-medium">
+                    <i class="fas fa-home mr-2"></i> Beranda
+                </a>
+
+                <!-- Mobile Dropdown: Profil -->
+                <div class="mobile-dropdown">
+                    <button class="mobile-dropdown-toggle w-full text-left py-3 px-4 text-navy hover:bg-blue-50 rounded-lg transition-all font-medium flex items-center justify-between">
+                        <span><i class="fas fa-building mr-2"></i> Profil</span>
+                        <i class="fas fa-chevron-down text-sm"></i>
+                    </button>
+                    <div class="mobile-dropdown-menu">
+                        <a href="#visi-misi"><i class="fas fa-bullseye mr-2"></i>Visi & Misi</a>
+                        <a href="#tugas-fungsi"><i class="fas fa-tasks mr-2"></i>Tugas & Fungsi</a>
+                        <a href="#struktur"><i class="fas fa-sitemap mr-2"></i>Struktur Organisasi</a>
+                        <a href="#pimpinan"><i class="fas fa-user-tie mr-2"></i>Pimpinan</a>
+                    </div>
+                </div>
+
+                <!-- Mobile Dropdown: Program -->
+                <div class="mobile-dropdown">
+                    <button class="mobile-dropdown-toggle w-full text-left py-3 px-4 text-navy hover:bg-blue-50 rounded-lg transition-all font-medium flex items-center justify-between">
+                        <span><i class="fas fa-clipboard-list mr-2"></i> Program</span>
+                        <i class="fas fa-chevron-down text-sm"></i>
+                    </button>
+                    <div class="mobile-dropdown-menu">
+                        <a href="#perikanan-tangkap"><i class="fas fa-ship mr-2"></i>Perikanan Tangkap</a>
+                        <a href="#perikanan-budidaya"><i class="fas fa-seedling mr-2"></i>Perikanan Budidaya</a>
+                        <a href="#konservasi"><i class="fas fa-leaf mr-2"></i>Konservasi Kelautan</a>
+                        <a href="#pengawasan"><i class="fas fa-binoculars mr-2"></i>Pengawasan SDM</a>
+                        <a href="#pemberdayaan"><i class="fas fa-users mr-2"></i>Pemberdayaan Nelayan</a>
+                    </div>
+                </div>
+
+                <!-- Mobile Dropdown: Informasi -->
+                <div class="mobile-dropdown">
+                    <button class="mobile-dropdown-toggle w-full text-left py-3 px-4 text-navy hover:bg-blue-50 rounded-lg transition-all font-medium flex items-center justify-between">
+                        <span><i class="fas fa-newspaper mr-2"></i> Informasi</span>
+                        <i class="fas fa-chevron-down text-sm"></i>
+                    </button>
+                    <div class="mobile-dropdown-menu">
+                        <a href="#berita"><i class="fas fa-file-alt mr-2"></i>Berita</a>
+                        <a href="#pengumuman"><i class="fas fa-bullhorn mr-2"></i>Pengumuman</a>
+                        <a href="#agenda"><i class="fas fa-calendar-alt mr-2"></i>Agenda Kegiatan</a>
+                        <a href="#galeri"><i class="fas fa-images mr-2"></i>Galeri Foto</a>
+                    </div>
+                </div>
+
+                <!-- Mobile Dropdown: Layanan -->
+                <div class="mobile-dropdown">
+                    <button class="mobile-dropdown-toggle w-full text-left py-3 px-4 text-navy hover:bg-blue-50 rounded-lg transition-all font-medium flex items-center justify-between">
+                        <span><i class="fas fa-concierge-bell mr-2"></i> Layanan</span>
+                        <i class="fas fa-chevron-down text-sm"></i>
+                    </button>
+                    <div class="mobile-dropdown-menu">
+                        <a href="#perizinan"><i class="fas fa-file-contract mr-2"></i>Perizinan</a>
+                        <a href="#pengaduan"><i class="fas fa-comments mr-2"></i>Pengaduan</a>
+                        <a href="#data-statistik"><i class="fas fa-chart-bar mr-2"></i>Data & Statistik</a>
+                        <a href="#download"><i class="fas fa-download mr-2"></i>Download Dokumen</a>
+                    </div>
+                </div>
+
+                <a href="#kontak" class="block py-3 px-4 text-navy hover:bg-blue-50 rounded-lg transition-all font-medium">
+                    <i class="fas fa-phone mr-2"></i> Kontak
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative h-screen pt-20">
+        <div class="absolute inset-0">
+            <img src="https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=1920&h=1080&fit=crop" alt="Hero" class="w-full h-full object-cover">
+            <div class="hero-overlay absolute inset-0"></div>
+        </div>
+        <div class="relative h-full flex items-center justify-center text-center text-white">
+            <div class="container mx-auto px-6">
+                <div class="inline-block bg-white/10 backdrop-blur-sm px-6 py-2 rounded-full mb-6" data-aos="fade-down">
+                    <p class="text-sm font-semibold">Pemerintah Provinsi Riau</p>
+                </div>
+                <h1 class="text-4xl md:text-6xl font-bold mb-6 leading-tight" data-aos="fade-up">
+                    Dinas Kelautan dan Perikanan<br>
+                    <span class="text-gold">Provinsi Riau</span>
+                </h1>
+                <p class="text-xl md:text-2xl mb-4 font-light max-w-3xl mx-auto" data-aos="fade-up" data-aos-delay="200">
+                    Pengelolaan Sumber Daya Kelautan
+                </p>
+                <p class="text-lg md:text-xl mb-8 font-light max-w-3xl mx-auto" data-aos="fade-up" data-aos-delay="300">
+                    Perikanan Berkelanjutan • Pemberdayaan Nelayan
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center" data-aos="fade-up" data-aos-delay="400">
+                    <a href="#berita" class="inline-block bg-seablue hover:bg-navy text-white px-8 py-4 rounded-lg font-semibold transition-all transform hover:scale-105 shadow-lg">
+                        <i class="fas fa-newspaper mr-2"></i>
+                        Lihat Berita
+                    </a>
+                    <a href="#profil" class="inline-block bg-white/20 hover:bg-white hover:text-navy backdrop-blur-sm text-white px-8 py-4 rounded-lg font-semibold transition-all transform hover:scale-105 shadow-lg">
+                        <i class="fas fa-info-circle mr-2"></i>
+                        Tentang Kami
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <i class="fas fa-chevron-down text-white text-3xl"></i>
+        </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section class="py-20 bg-gradient-to-r from-navy to-seablue text-white">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div data-aos="fade-up" data-aos-delay="100">
+                    <div class="text-5xl md:text-6xl font-bold text-gold mb-3">
+                        <i class="fas fa-clipboard-check"></i>
+                    </div>
+                    <div class="text-4xl md:text-5xl font-bold mb-2">150+</div>
+                    <p class="text-lg text-blue-100">Program Aktif</p>
+                </div>
+                <div data-aos="fade-up" data-aos-delay="200">
+                    <div class="text-5xl md:text-6xl font-bold text-gold mb-3">
+                        <i class="fas fa-map-marked-alt"></i>
+                    </div>
+                    <div class="text-4xl md:text-5xl font-bold mb-2">12</div>
+                    <p class="text-lg text-blue-100">Wilayah Pengelolaan</p>
+                </div>
+                <div data-aos="fade-up" data-aos-delay="300">
+                    <div class="text-5xl md:text-6xl font-bold text-gold mb-3">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="text-4xl md:text-5xl font-bold mb-2">5.000+</div>
+                    <p class="text-lg text-blue-100">Kelompok Nelayan</p>
+                </div>
+                <div data-aos="fade-up" data-aos-delay="400">
+                    <div class="text-5xl md:text-6xl font-bold text-gold mb-3">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <div class="text-4xl md:text-5xl font-bold mb-2">25+</div>
+                    <p class="text-lg text-blue-100">Tahun Pengabdian</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Latest News Section -->
+    <section id="berita" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4 text-navy">Berita <span class="text-seablue">Terbaru</span></h2>
+                <p class="text-gray-600 text-lg">Informasi dan update terkini seputar kelautan dan perikanan</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+                <!-- News Card 1 -->
+                <div class="news-card bg-white rounded-xl shadow-lg overflow-hidden" data-aos="fade-up" data-aos-delay="100">
+                    <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=600&h=400&fit=crop" alt="News 1" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex items-center text-sm text-gray-500 mb-3">
+                            <i class="fas fa-calendar mr-2"></i>
+                            <span>15 Januari 2026</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-navy mb-3 line-clamp-2">Program Peningkatan Kesejahteraan Nelayan Riau Diluncurkan</h3>
+                        <p class="text-gray-600 mb-4 line-clamp-3">Dinas Kelautan dan Perikanan Provinsi Riau meluncurkan program bantuan untuk meningkatkan kesejahteraan para nelayan di wilayah pesisir...</p>
+                        <a href="#" class="inline-flex items-center text-seablue font-semibold hover:text-navy transition-colors">
+                            Baca Selengkapnya
+                            <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- News Card 2 -->
+                <div class="news-card bg-white rounded-xl shadow-lg overflow-hidden" data-aos="fade-up" data-aos-delay="200">
+                    <img src="https://images.unsplash.com/photo-1580541832626-2a7131ee809f?w=600&h=400&fit=crop" alt="News 2" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex items-center text-sm text-gray-500 mb-3">
+                            <i class="fas fa-calendar mr-2"></i>
+                            <span>12 Januari 2026</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-navy mb-3 line-clamp-2">Konservasi Terumbu Karang di Kepulauan Riau Diperkuat</h3>
+                        <p class="text-gray-600 mb-4 line-clamp-3">Upaya konservasi ekosistem terumbu karang terus ditingkatkan melalui program edukasi dan pengawasan yang lebih ketat...</p>
+                        <a href="#" class="inline-flex items-center text-seablue font-semibold hover:text-navy transition-colors">
+                            Baca Selengkapnya
+                            <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- News Card 3 -->
+                <div class="news-card bg-white rounded-xl shadow-lg overflow-hidden" data-aos="fade-up" data-aos-delay="300">
+                    <img src="https://images.unsplash.com/photo-1558095409-f3dea7d96c2e?w=600&h=400&fit=crop" alt="News 3" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex items-center text-sm text-gray-500 mb-3">
+                            <i class="fas fa-calendar mr-2"></i>
+                            <span>10 Januari 2026</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-navy mb-3 line-clamp-2">Pelatihan Budidaya Ikan Modern untuk Petani Ikan</h3>
+                        <p class="text-gray-600 mb-4 line-clamp-3">Sebanyak 200 petani ikan mengikuti pelatihan teknik budidaya modern untuk meningkatkan produktivitas dan kualitas hasil...</p>
+                        <a href="#" class="inline-flex items-center text-seablue font-semibold hover:text-navy transition-colors">
+                            Baca Selengkapnya
+                            <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- News Card 4 -->
+                <div class="news-card bg-white rounded-xl shadow-lg overflow-hidden" data-aos="fade-up" data-aos-delay="400">
+                    <img src="https://images.unsplash.com/photo-1571068316344-75bc76f77890?w=600&h=400&fit=crop" alt="News 4" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex items-center text-sm text-gray-500 mb-3">
+                            <i class="fas fa-calendar mr-2"></i>
+                            <span>8 Januari 2026</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-navy mb-3 line-clamp-2">Bantuan Kapal Nelayan untuk Meningkatkan Hasil Tangkapan</h3>
+                        <p class="text-gray-600 mb-4 line-clamp-3">Penyerahan 50 unit kapal nelayan modern kepada kelompok nelayan di berbagai wilayah untuk meningkatkan hasil tangkapan...</p>
+                        <a href="#" class="inline-flex items-center text-seablue font-semibold hover:text-navy transition-colors">
+                            Baca Selengkapnya
+                            <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- News Card 5 -->
+                <div class="news-card bg-white rounded-xl shadow-lg overflow-hidden" data-aos="fade-up" data-aos-delay="500">
+                    <img src="https://images.unsplash.com/photo-1524704796725-9fc3044a58b2?w=600&h=400&fit=crop" alt="News 5" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex items-center text-sm text-gray-500 mb-3">
+                            <i class="fas fa-calendar mr-2"></i>
+                            <span>5 Januari 2026</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-navy mb-3 line-clamp-2">Festival Kuliner Laut Riau 2026 Siap Digelar</h3>
+                        <p class="text-gray-600 mb-4 line-clamp-3">Festival kuliner laut terbesar di Riau akan digelar bulan depan menampilkan berbagai olahan seafood khas Riau...</p>
+                        <a href="#" class="inline-flex items-center text-seablue font-semibold hover:text-navy transition-colors">
+                            Baca Selengkapnya
+                            <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- News Card 6 (Hidden for mobile, shown only for 3-column) -->
+                <div class="news-card bg-white rounded-xl shadow-lg overflow-hidden hidden lg:block" data-aos="fade-up" data-aos-delay="600">
+                    <img src="https://images.unsplash.com/photo-1520939817895-060bdaf4fe1b?w=600&h=400&fit=crop" alt="News 6" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex items-center text-sm text-gray-500 mb-3">
+                            <i class="fas fa-calendar mr-2"></i>
+                            <span>3 Januari 2026</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-navy mb-3 line-clamp-2">Monitoring Kualitas Air Laut untuk Ekosistem Sehat</h3>
+                        <p class="text-gray-600 mb-4 line-clamp-3">Program monitoring berkala kualitas air laut dilakukan untuk memastikan ekosistem laut tetap sehat dan berkelanjutan...</p>
+                        <a href="#" class="inline-flex items-center text-seablue font-semibold hover:text-navy transition-colors">
+                            Baca Selengkapnya
+                            <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center" data-aos="fade-up">
+                <a href="#" class="inline-block bg-navy hover:bg-seablue text-white px-8 py-4 rounded-lg font-semibold transition-all transform hover:scale-105 shadow-lg">
+                    <i class="fas fa-list mr-2"></i>
+                    Lihat Semua Berita
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Programs Section -->
+    <section id="program" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4 text-navy">Program & <span class="text-seablue">Layanan</span></h2>
+                <p class="text-gray-600 text-lg">Berbagai program unggulan untuk pembangunan kelautan dan perikanan</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="service-card bg-white border-2 border-gray-200 rounded-xl p-8 text-center" data-aos="fade-up" data-aos-delay="100">
+                    <div class="service-icon text-5xl text-seablue mb-6">
+                        <i class="fas fa-ship"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-navy mb-4">Perikanan Tangkap</h3>
+                    <p class="text-gray-600 mb-6">Pengembangan dan pengelolaan perikanan tangkap yang berkelanjutan dengan teknologi modern.</p>
+                    <a href="#" class="text-seablue font-semibold hover:text-navy transition-colors">
+                        Selengkapnya →
+                    </a>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="service-card bg-white border-2 border-gray-200 rounded-xl p-8 text-center" data-aos="fade-up" data-aos-delay="200">
+                    <div class="service-icon text-5xl text-seablue mb-6">
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-navy mb-4">Perikanan Budidaya</h3>
+                    <p class="text-gray-600 mb-6">Program pengembangan budidaya ikan, udang, dan komoditas perikanan lainnya.</p>
+                    <a href="#" class="text-seablue font-semibold hover:text-navy transition-colors">
+                        Selengkapnya →
+                    </a>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="service-card bg-white border-2 border-gray-200 rounded-xl p-8 text-center" data-aos="fade-up" data-aos-delay="300">
+                    <div class="service-icon text-5xl text-seablue mb-6">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-navy mb-4">Konservasi Kelautan</h3>
+                    <p class="text-gray-600 mb-6">Pelestarian ekosistem laut, terumbu karang, dan keanekaragaman hayati maritim.</p>
+                    <a href="#" class="text-seablue font-semibold hover:text-navy transition-colors">
+                        Selengkapnya →
+                    </a>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="service-card bg-white border-2 border-gray-200 rounded-xl p-8 text-center" data-aos="fade-up" data-aos-delay="400">
+                    <div class="service-icon text-5xl text-seablue mb-6">
+                        <i class="fas fa-binoculars"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-navy mb-4">Pengawasan SDM</h3>
+                    <p class="text-gray-600 mb-6">Monitoring dan pengawasan sumber daya kelautan untuk mencegah illegal fishing.</p>
+                    <a href="#" class="text-seablue font-semibold hover:text-navy transition-colors">
+                        Selengkapnya →
+                    </a>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="service-card bg-white border-2 border-gray-200 rounded-xl p-8 text-center" data-aos="fade-up" data-aos-delay="500">
+                    <div class="service-icon text-5xl text-seablue mb-6">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-navy mb-4">Pemberdayaan Nelayan</h3>
+                    <p class="text-gray-600 mb-6">Pelatihan, bantuan modal, dan pendampingan untuk meningkatkan kesejahteraan nelayan.</p>
+                    <a href="#" class="text-seablue font-semibold hover:text-navy transition-colors">
+                        Selengkapnya →
+                    </a>
+                </div>
+
+                <!-- Service 6 -->
+                <div class="service-card bg-white border-2 border-gray-200 rounded-xl p-8 text-center" data-aos="fade-up" data-aos-delay="600">
+                    <div class="service-icon text-5xl text-seablue mb-6">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-navy mb-4">Edukasi Maritim</h3>
+                    <p class="text-gray-600 mb-6">Program edukasi dan sosialisasi tentang pentingnya menjaga kelestarian laut.</p>
+                    <a href="#" class="text-seablue font-semibold hover:text-navy transition-colors">
+                        Selengkapnya →
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="kontak" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4 text-navy">Hubungi <span class="text-seablue">Kami</span></h2>
+                <p class="text-gray-600 text-lg">Sampaikan pertanyaan, saran, atau pengaduan Anda</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- Contact Info -->
+                <div data-aos="fade-right">
+                    <h3 class="text-2xl font-bold text-navy mb-6">Informasi Kontak</h3>
+                    <div class="space-y-6 mb-8">
+                        <div class="flex items-start gap-4">
+                            <div class="bg-seablue text-white p-3 rounded-lg">
+                                <i class="fas fa-map-marker-alt text-xl"></i>
+                            </div>
+                            <div>
+                                <p class="font-semibold text-navy mb-1">Alamat Kantor</p>
+                                <p class="text-gray-600">Jl. Jenderal Sudirman No. 123<br>Pekanbaru, Riau 28111</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="bg-seablue text-white p-3 rounded-lg">
+                                <i class="fas fa-phone text-xl"></i>
+                            </div>
+                            <div>
+                                <p class="font-semibold text-navy mb-1">Telepon</p>
+                                <p class="text-gray-600">(0761) 123-4567<br>(0761) 123-4568</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="bg-seablue text-white p-3 rounded-lg">
+                                <i class="fas fa-envelope text-xl"></i>
+                            </div>
+                            <div>
+                                <p class="font-semibold text-navy mb-1">Email</p>
+                                <p class="text-gray-600">info@dkp.riau.go.id<br>kelautan@riau.go.id</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h3 class="text-2xl font-bold text-navy mb-4">Ikuti Kami</h3>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-12 h-12 bg-navy hover:bg-seablue text-white flex items-center justify-center rounded-lg transition-colors">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 bg-navy hover:bg-seablue text-white flex items-center justify-center rounded-lg transition-colors">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 bg-navy hover:bg-seablue text-white flex items-center justify-center rounded-lg transition-colors">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 bg-navy hover:bg-seablue text-white flex items-center justify-center rounded-lg transition-colors">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+
+                    <!-- Map -->
+                    <div class="mt-8 h-64 bg-gray-300 rounded-xl overflow-hidden shadow-lg">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15958.69!2d101.4478!3d0.5071!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMMKwMzAnMjUuNiJOIDEwMcKwMjYnNTIuMSJF!5e0!3m2!1sen!2sid!4v1234567890" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div data-aos="fade-left">
+                    <form class="space-y-6">
+                        <div>
+                            <label class="block text-navy font-semibold mb-2">Nama Lengkap *</label>
+                            <input type="text" required class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:border-seablue outline-none transition-colors" placeholder="Nama Anda">
+                        </div>
+                        <div>
+                            <label class="block text-navy font-semibold mb-2">Email *</label>
+                            <input type="email" required class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:border-seablue outline-none transition-colors" placeholder="email@example.com">
+                        </div>
+                        <div>
+                            <label class="block text-navy font-semibold mb-2">Subjek *</label>
+                            <input type="text" required class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:border-seablue outline-none transition-colors" placeholder="Subjek Pesan">
+                        </div>
+                        <div>
+                            <label class="block text-navy font-semibold mb-2">Pesan *</label>
+                            <textarea required rows="6" class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:border-seablue outline-none transition-colors resize-none" placeholder="Tulis pesan Anda di sini..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-navy hover:bg-seablue text-white py-4 rounded-lg font-semibold transition-all transform hover:scale-105 shadow-lg">
+                            <i class="fas fa-paper-plane mr-2"></i>
+                            Kirim Pesan
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-navy text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="bg-seablue p-2 rounded-lg">
+                            <i class="fas fa-fish text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold">DKP Riau</h3>
+                        </div>
+                    </div>
+                    <p class="text-blue-200">Dinas Kelautan dan Perikanan Provinsi Riau</p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4 text-gold">Tautan Cepat</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="text-blue-200 hover:text-gold transition-colors">Beranda</a></li>
+                        <li><a href="#profil" class="text-blue-200 hover:text-gold transition-colors">Profil</a></li>
+                        <li><a href="#program" class="text-blue-200 hover:text-gold transition-colors">Program</a></li>
+                        <li><a href="#berita" class="text-blue-200 hover:text-gold transition-colors">Berita</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4 text-gold">Layanan</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-blue-200 hover:text-gold transition-colors">Perizinan</a></li>
+                        <li><a href="#" class="text-blue-200 hover:text-gold transition-colors">Pengaduan</a></li>
+                        <li><a href="#" class="text-blue-200 hover:text-gold transition-colors">Data & Statistik</a></li>
+                        <li><a href="#" class="text-blue-200 hover:text-gold transition-colors">Download</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4 text-gold">Jam Operasional</h4>
+                    <div class="text-blue-200 space-y-2">
+                        <p>Senin - Kamis</p>
+                        <p class="font-semibold">08:00 - 16:00 WIB</p>
+                        <p>Jumat</p>
+                        <p class="font-semibold">08:00 - 16:30 WIB</p>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-blue-700 pt-8 text-center text-blue-200">
+                <p>&copy; 2026 Dinas Kelautan dan Perikanan Provinsi Riau. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button id="scrollTopBtn" class="fixed bottom-8 right-8 bg-seablue text-white w-12 h-12 rounded-full shadow-lg hover:bg-navy transition-all transform scale-0 opacity-0 z-40">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- AOS Animation Library -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Mobile Dropdown Toggle
+        document.querySelectorAll('.mobile-dropdown-toggle').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const dropdown = e.target.closest('.mobile-dropdown');
+                const menu = dropdown.querySelector('.mobile-dropdown-menu');
+                const icon = dropdown.querySelector('.fa-chevron-down');
+
+                // Close all other dropdowns
+                document.querySelectorAll('.mobile-dropdown-menu').forEach(m => {
+                    if (m !== menu) {
+                        m.classList.remove('active');
+                    }
+                });
+
+                document.querySelectorAll('.mobile-dropdown .fa-chevron-down').forEach(i => {
+                    if (i !== icon) {
+                        i.style.transform = 'rotate(0deg)';
+                    }
+                });
+
+                // Toggle current dropdown
+                menu.classList.toggle('active');
+                if (menu.classList.contains('active')) {
+                    icon.style.transform = 'rotate(180deg)';
+                } else {
+                    icon.style.transform = 'rotate(0deg)';
+                }
+            });
+        });
+
+        // Sticky Navigation on Scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('.sticky-nav');
+            if (window.pageYOffset > 100) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // Scroll to Top
+        const scrollTopBtn = document.getElementById('scrollTopBtn');
+
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                scrollTopBtn.style.transform = 'scale(1)';
+                scrollTopBtn.style.opacity = '1';
+            } else {
+                scrollTopBtn.style.transform = 'scale(0)';
+                scrollTopBtn.style.opacity = '0';
+            }
+        });
+
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    // Close mobile menu
+                    mobileMenu.classList.add('hidden');
+                    
+                    // Scroll to target
+                    const offsetTop = target.offsetTop - 80;
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Contact Form
+        document.querySelector('form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Terima kasih! Pesan Anda telah dikirim. Kami akan segera menghubungi Anda.');
+            e.target.reset();
+        });
+    </script>
+</body>
+
+</html>
